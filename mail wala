@@ -1,0 +1,70 @@
+**CONTINUE CRM PRODUCTION DEPLOYMENT — DO NOT START FROM ZERO**
+
+Bhai, previous chat ka exact context continue karo.
+
+### Production Details
+- EC2: `3.109.90.44`
+- App: `/home/ubuntu/crm-app-new`
+- Server: `/home/ubuntu/crm-app-new/server`
+- PM2: `crm-api`
+- Domain: `https://crm.tuktuk.live`
+- AWS Account: `352306493926`
+- Region: `ap-south-1`
+
+### Deployment Status
+- Developer ZIP deployed.
+- Fresh backup: `/home/ubuntu/crm-app-backups/crm-app-new-predeploy-20261229.tar.gz`
+- Dependencies installed.
+- Existing `.env` preserved and permissions `600`.
+- PM2 `crm-api` restarted successfully.
+- Website HTTP 200.
+- Backend health: `{"ok":true}`
+- Admin login successful.
+
+### AWS SES Configuration COMPLETED
+Existing IAM User: `Jaswant2026`
+
+Existing Access Key used. No new key created.
+
+`.env` contains:
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_SES_REGION=ap-south-1`
+- `AWS_SES_FROM_EMAIL="YYJCPL <support@yyjcpl.com>"`
+- `PUBLIC_APP_URL=https://crm.tuktuk.live`
+
+Verified:
+- AWS identity authentication successful.
+- SES SendingEnabled = true.
+- ProductionAccessEnabled = true.
+- `yyjcpl.com` verification SUCCESS.
+- DKIM SUCCESS.
+- Developer's `server/src/mailer.js` supports SES API and explicitly reads environment credentials.
+- PM2 restarted; logs confirm `.env` injected.
+- API health check passed.
+
+### Current Pending Task — ACTUAL EMAIL TEST
+
+CRM Admin Panel → Proposals → existing proposal `ISB&M College Draft` → `Send Email`.
+
+Current screen shows:
+- Subject: `Proposal: ISB&M College - ISB&M College Of Commerce Pune`
+- To (client email): `client@company.com` (placeholder/example only)
+- Message optional.
+- Proposal PDF stored in CRM.
+- Link valid for 72 hours after sending.
+
+We have NOT sent the test email yet.
+
+Next step: Ask user to enter an actual email address whose inbox they can check (their own Gmail is suitable for testing). Do not send until user confirms.
+
+### Existing Issues Seen in Logs
+1. `crm_tasks` table doesn't exist.
+2. Audit `record_id` Data too long.
+
+Do not run SQL or migrations without separate permission.
+
+### STRICT RULES
+- Simple Hinglish.
+- One command/action at a time.
+- Label READ ONLY / MODIFICATION
